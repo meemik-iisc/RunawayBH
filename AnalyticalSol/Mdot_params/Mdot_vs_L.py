@@ -50,22 +50,22 @@ def n_cgm(L_kpc):
     n_CGM_L = n_CGM_mp_cc * np.exp(-(L_kpc - L_tr_kpc) / H_CGM_kpc)
     w = 0.5 * (1.0 + np.tanh((L_kpc - L_tr_kpc) / dL_kpc))
     # return (1.0 - w) * n_ISM_L + w * n_CGM_L
-    return n_ISM_L*np.exp(-L_kpc/10)
+    return 1*np.exp(-L_kpc/10)
 
 def v_bh(L_kpc):
     return vbh_f * np.ones_like(L_kpc)
 
 
 def v_w(L_kpc):
-    dL = 25
+    dL = 15
     L_tr = 10
     vw_0_L = vw_0 * np.exp(-L_kpc / (10*H_ISM_kpc))
     vw_f_L = vw_f* np.exp(-(L_kpc - L_tr) / (10*H_CGM_kpc))
     # w = 0.5 * (1.0 + np.tanh((L_kpc - L_tr) / dL))
     # return (1.0 - w) * vw_0_L + w * vw_f_L
     # return vw_f* np.exp(np.exp(-1*(L_kpc / dL)))
-    # return vw_0* np.exp(-1*(L_kpc / dL))
-    return vw_f * np.ones_like(L_kpc)
+    # return 5e3*kms*np.exp(-1*(L_kpc / dL))
+    return 300*kms*np.ones_like(L_kpc)
 
 def M_dot(L_kpc):
     dL_rise = 30    # scale of rise
@@ -77,7 +77,10 @@ def M_dot(L_kpc):
     # decay = (M_max - M_min) * np.exp(-L_kpc / dL_decay) + M_min
     # Mdot  = rise * decay
     # return Mdot
-    return 5e-3*np.exp(L_kpc/15)
+    # return 0.05*np.exp(-1*L_kpc/10)
+
+    return 0.01*np.ones_like(L_kpc)
+    
 
 def R_0(L_kpc):
     Mdot_cgs = M_dot(L_kpc) * Msun / s_yr
@@ -203,3 +206,5 @@ out_path = os.path.join(script_dir, "Mass_inj_vs_length.png")
 fig.savefig(out_path, dpi=200, bbox_inches="tight")
 print(f"Figure saved to {out_path}")
 print(f"Final M_out = {M_total(L_kpc)[-1]:.2e}")
+print(f"Initial R0 = {R_0(L_kpc)[0]/pc:.2f}pc")
+print(f"Final R0 = {R_0(L_kpc)[-1]/pc:.2f}pc")
